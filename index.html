@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY BIRTHDAY | Ana Caroliny</title>
+    <link rel="icon" type="image/x-icon" href="imagens/logo (2).png">
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- BARRA DE PESQUISA -->
+    <header class="barra-pesquisa">
+        <input
+            type="text"
+            placeholder="Feliz aniversário! Aproveite seu dia."
+            aria-label="Barra de pesquisa"
+            class="personalizada-search"
+        >
+
+        <button id="btn-tema" type="button" class="btn-tema" aria-label="Alternar modo claro e escuro">
+            ☀️ Modo Claro
+        </button>
+    </header>
+
+    <!-- SEÇÃO INICIAL -->
+    <main>
+        <section id="home" class="inicial">
+            <div class="textos">
+                <h1 class="titulo">
+                    <span class="cor">Ana</span> Caroliny
+                </h1>
+                <div class="subtitulo">
+                    <p>Bem Vinda a fase dos 23 🎂</p>
+                </div>
+
+                <article class="carta-presente" aria-label="Carta para Ana Caroliny">
+                    <div class="carta-topo">
+                        <span class="carta-selo">💌</span>
+                        <span class="carta-destinatario">Para Ana Caroliny</span>
+                    </div>
+                    <p class="carta-mensagem">
+                        Oii! Talvez você não esperasse por essa surpresa, mas cada detalhe aqui foi pensado com muito carinho para você. Como sou de TI, quis juntar um pouco do meu mundo com o desejo de te dar algo único — uma página feita exclusivamente para você.
+
+                        O vestido é o presente principal, mas este cantinho existe para cuidar de você nos dias comuns. Sempre que bater qualquer dúvida ou insegurança, volte aqui para lembrar o que eu vejo em você todos os dias: uma mulher incrível, inteligente, linda e cheia de luz, com um futuro extraordinário pela frente.
+
+                        Sei o quanto esse ano exigiu de você, então agora é a sua vez de respirar fundo e viver o melhor dessa nova fase. Aproveite muito o seu dia! ✨💚
+                        </p>
+                    <p class="carta-assinatura">Com carinho, Emerson</p>
+                </article>
+            </div>
+
+            <div class="coluna-direita">
+                <img src="imagens/WhatsApp Image 2026-12-08 at 19.01.17.jpeg" alt="Foto de Ana Caroliny" class="foto-presente">
+                <div class="quadrado">
+                    <button id="presente" class="btn-elogios">
+                        CLIQUE AQUI PARA VER SEU PRESENTE!
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- POP-UP DE MENSAGENS -->
+    <div id="modal-elogios" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box">
+            <button id="btn-fechar-elogios" class="modal-fechar" aria-label="Fechar pop-up">&times;</button>
+
+            <p id="mensagem-elogio" class="modal-texto"></p>
+
+            <div class="modal-acoes">
+                <button id="btn-proxima-mensagem" class="btn-secundario">
+                    Próxima Mensagem
+                </button>
+            </div>
+        </div>
+    </div>
+
+<script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const btnAbrir = document.getElementById("presente");
+            const btnFechar = document.getElementById("btn-fechar-elogios");
+            const btnProxima = document.getElementById("btn-proxima-mensagem");
+            const btnTema = document.getElementById("btn-tema");
+            const modal = document.getElementById("modal-elogios");
+            const textoEl = document.getElementById("mensagem-elogio");
+
+            // Controle de Modo Claro / Escuro
+            function atualizarTextoBotaoTema() {
+                if (!btnTema) return;
+                const isLight = document.body.classList.contains("light-mode");
+                btnTema.textContent = isLight ? "🌙 Modo Escuro" : "☀️ Modo Claro";
+            }
+
+            const temaSalvo = localStorage.getItem("tema-ana");
+            if (temaSalvo === "light") {
+                document.body.classList.add("light-mode");
+            }
+            atualizarTextoBotaoTema();
+
+            if (btnTema) {
+                btnTema.addEventListener("click", () => {
+                    document.body.classList.toggle("light-mode");
+                    const isLight = document.body.classList.contains("light-mode");
+                    localStorage.setItem("tema-ana", isLight ? "light" : "dark");
+                    atualizarTextoBotaoTema();
+                });
+            }
+
+            // Elogios favoritos (aparecem com maior frequência)
+            const elogiosFavoritos = [
+                "Amo seu biquinho 😘",
+                "Seu olhar é incrível ✨"
+            ];
+
+            // 100 elogios diferentes
+            const mensagens = [
+                "Amo seu biquinho 😘",
+                "Seu olhar é incrível ✨",
+                "Você ilumina qualquer lugar assim que chega.",
+                "Seu sorriso tem o poder de melhorar qualquer dia.",
+                "Você fica linda de um jeito totalmente natural.",
+                "Seu jeito de falar prende a atenção de qualquer pessoa.",
+                "Você tem uma energia leve que dá vontade de ficar perto.",
+                "Seus olhos brilham de um jeito único.",
+                "Você tem um charme que não precisa de esforço nenhum.",
+                "Sua risada é uma das melhores coisas de ouvir.",
+                "Você consegue deixar tudo ao redor mais bonito.",
+                "Seu estilo combina perfeitamente com a sua personalidade.",
+                "Você tem uma presença marcante e inesquecível.",
+                "O jeito que você se expressa é encantador.",
+                "Você é ainda mais incrível por dentro do que por fora.",
+                "Seu cabelo fica maravilhoso em qualquer ângulo.",
+                "Você passa uma paz enorme só de estar por perto.",
+                "Sua autenticidade faz você ser única.",
+                "Você tem um coração gigante e muito bonito.",
+                "Cada detalhe seu chama atenção de um jeito especial.",
+                "Você fica perfeita de verde, realça tudo em você.",
+                "Sua inteligência torna qualquer conversa muito melhor.",
+                "Você tem um senso de humor maravilhoso.",
+                "O brilho do seu olhar diz mais que mil palavras.",
+                "Você tem uma delicadeza que encanta.",
+                "Seu jeito espontâneo é apaixonante.",
+                "Você sabe exatamente como tornar um momento especial.",
+                "Sua voz é gostosa de ouvir e traz calma.",
+                "Você tem uma beleza que não cansa de admirar.",
+                "Seu carisma conquista todo mundo sem você nem perceber.",
+                "Você tem uma postura admirável diante da vida.",
+                "Seu rosto tem traços lindos e super harmoniosos.",
+                "Você é o tipo de pessoa que faz falta quando não está.",
+                "Sua criatividade e suas ideias sempre surpreendem.",
+                "Você tem um jeito doce que desarma qualquer mau humor.",
+                "Seu sorriso aberto é contagiante demais.",
+                "Você transmite confiança e leveza ao mesmo tempo.",
+                "Sua companhia vale ouro.",
+                "Você tem um olhar profundo que hipnotiza.",
+                "Seu jeito de cuidar das pessoas é lindo de ver.",
+                "Você fica radiante quando está feliz.",
+                "Sua personalidade forte e gentil ao mesmo tempo é rara.",
+                "Você tem uma elegância natural em cada gesto.",
+                "Seu bom gosto aparece em tudo o que você faz.",
+                "Você tem uma luz própria que ninguém apaga.",
+                "Sua sinceridade é uma das suas maiores qualidades.",
+                "Você consegue ser divertida e profunda na medida certa.",
+                "Seu abraço tem cara de lugar seguro.",
+                "Você tem uma sensibilidade linda para perceber as coisas.",
+                "Sua determinação inspira quem está ao seu lado.",
+                "Você fica linda até nos momentos mais simples.",
+                "Seu jeito de olhar para as coisas torna tudo mais interessante.",
+                "Você tem uma simpatia genuína que não se vê por aí.",
+                "Sua energia renova o ambiente inteiro.",
+                "Você é uma pessoa fácil de admirar e impossível de esquecer.",
+                "Seu jeito de sorrir com os olhos é irresistível.",
+                "Você tem uma doçura que combina com a sua força.",
+                "Sua presença faz qualquer programa comum virar especial.",
+                "Você tem uma aura leve, bonita e acolhedora.",
+                "Seu jeito de ser é um presente para quem convive com você.",
+                "Você tem um talento natural para espalhar alegria.",
+                "Sua beleza vai muito além da aparência.",
+                "Você sabe ouvir como poucas pessoas sabem.",
+                "Seu olhar tem uma intensidade linda.",
+                "Você tem um jeito único de fazer as pessoas se sentirem bem.",
+                "Sua alegria de viver é contagiante.",
+                "Você é linda em cada expressão e em cada detalhe.",
+                "Seu senso de estilo é impecável.",
+                "Você tem uma leveza que faz bem para a alma.",
+                "Sua espontaneidade deixa tudo mais divertido.",
+                "Você tem um coração raro e precioso.",
+                "Seu jeito carinhoso marca quem cruza o seu caminho.",
+                "Você tem uma beleza suave e marcante ao mesmo tempo.",
+                "Sua companhia transforma qualquer dia comum.",
+                "Você tem um brilho especial que é só seu.",
+                "Seu jeito de rir das coisas deixa tudo mais leve.",
+                "Você é admirável pela pessoa que se tornou aos 23 anos.",
+                "Sua generosidade torna você ainda mais bonita.",
+                "Você tem uma expressividade que encanta.",
+                "Seu olhar transmite verdade e carinho.",
+                "Você fica maravilhosa quando está à vontade.",
+                "Sua força tranquila é uma das coisas mais bonitas em você.",
+                "Você tem uma harmonia incrível no jeito de ser.",
+                "Seu sorriso ilumina até os dias mais nublados.",
+                "Você é especial nos pequenos gestos do dia a dia.",
+                "Sua vibe é simplesmente maravilhosa.",
+                "Você tem uma beleza que vem de dentro e transborda.",
+                "Seu jeito único faz você se destacar em qualquer lugar.",
+                "Você merece todas as coisas boas que o mundo pode oferecer.",
+                "Sua essência é linda e muito verdadeira.",
+                "Você tem o dom de deixar lembranças boas por onde passa.",
+                "Seu olhar prende e encanta ao mesmo tempo.",
+                "Você é uma mistura perfeita de charme, leveza e carinho.",
+                "Sua presença traz conforto e alegria.",
+                "Você tem um jeito encantador até quando está distraída.",
+                "Sua história está só começando e já é linda de acompanhar.",
+                "Você tem uma beleza cativante que não passa despercebida.",
+                "Seu jeito de ser faz qualquer pessoa admirar você.",
+                "Você é simplesmente incrível do jeito que é.",
+                "Que seus 23 anos sejam tão lindos quanto o seu sorriso! 🎂"
+            ];
+
+            let ultimaMensagem = "";
+            let intervaloTroca = null;
+
+            function sortearMensagem() {
+                let escolhida = "";
+
+                do {
+                    // ~25% de chance de puxar um dos 2 elogios favoritos
+                    if (Math.random() < 0.25) {
+                        const idxFav = Math.floor(Math.random() * elogiosFavoritos.length);
+                        escolhida = elogiosFavoritos[idxFav];
+                    } else {
+                        const idxGeral = Math.floor(Math.random() * mensagens.length);
+                        escolhida = mensagens[idxGeral];
+                    }
+                } while (escolhida === ultimaMensagem);
+
+                ultimaMensagem = escolhida;
+                return escolhida;
+            }
+
+            function mostrarMensagem() {
+                textoEl.textContent = sortearMensagem();
+            }
+
+            function abrirModal() {
+                mostrarMensagem();
+                modal.classList.add("ativo");
+                modal.setAttribute("aria-hidden", "false");
+
+                clearInterval(intervaloTroca);
+                intervaloTroca = setInterval(mostrarMensagem, 3000);
+            }
+
+            function fecharModal() {
+                modal.classList.remove("ativo");
+                modal.setAttribute("aria-hidden", "true");
+                clearInterval(intervaloTroca);
+            }
+
+            if (btnAbrir) {
+                btnAbrir.addEventListener("click", abrirModal);
+            }
+
+            if (btnFechar) {
+                btnFechar.addEventListener("click", fecharModal);
+            }
+
+            if (btnProxima) {
+                btnProxima.addEventListener("click", () => {
+                    mostrarMensagem();
+                    clearInterval(intervaloTroca);
+                    intervaloTroca = setInterval(mostrarMensagem, 3000);
+                });
+            }
+
+            modal.addEventListener("click", (evento) => {
+                if (evento.target === modal) {
+                    fecharModal();
+                }
+            });
+
+            document.addEventListener("keydown", (evento) => {
+                if (evento.key === "Escape" && modal.classList.contains("ativo")) {
+                    fecharModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
